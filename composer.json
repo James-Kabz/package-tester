@@ -10,8 +10,9 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "james-kabz/mpesa-pkg": "^0.1.0",
+        "james-kabz/mpesapkg": "^0.1.0",
         "laravel/framework": "^12.0",
+        "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1"
     },
     "require-dev": {
@@ -39,7 +40,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "packages/james-kabz/mpesa_pkg",
+            "url": "packages/james-kabz/mpesapkg",
             "options": {
                 "symlink": true
             }

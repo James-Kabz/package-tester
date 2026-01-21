@@ -5,6 +5,7 @@ namespace JamesKabz\MpesaPkg;
 
 
 use Illuminate\Support\Facades\Http;
+use JamesKabz\MpesaPkg\Services\B2CService;
 
 
 class MpesaService
@@ -16,13 +17,18 @@ class MpesaService
     protected string $passkey;
 
 
-    public function __construct()
+    public function __construct(protected B2CService $b2c)
     {
         $this->consumerKey = config('mpesa.consumer_key');
         $this->consumerSecret = config('mpesa.consumer_secret');
         $this->baseUrl = config('mpesa.base_url');
         $this->shortCode = config('mpesa.short_code');
         $this->passkey = config('mpesa.passkey');
+    }
+
+    public function b2c(): B2CService
+    {
+        return $this->b2c;
     }
 
 

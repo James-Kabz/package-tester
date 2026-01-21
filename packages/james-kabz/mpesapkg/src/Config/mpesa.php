@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'consumer_key'    => env('MPESA_CONSUMER_KEY'),
+    'consumer_secret' => env('MPESA_CONSUMER_SECRET'),
+    'base_url'        => env('MPESA_BASE_URL', 'https://sandbox.safaricom.co.ke'),
+
+    'credentials' => [
+        'b2c' => [
+            'initiator_name' => env('MPESA_B2C_INITIATOR'),
+            'security_credential' => env('MPESA_B2C_SECURITY_CREDENTIAL'),
+            'short_code' => env('MPESA_B2C_SHORT_CODE'),
+            'command_id' => env('MPESA_B2C_COMMAND_ID', 'BusinessPayment'),
+            'timeout_url' => env('MPESA_B2C_TIMEOUT_URL'),
+            'result_url'  => env('MPESA_B2C_RESULT_URL'),
+        ],
+    ],
+];
