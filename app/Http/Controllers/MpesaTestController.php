@@ -15,8 +15,9 @@ class MpesaTestController extends Controller
             'remarks' => 'nullable|string',
         ]);
 
-        $response = Mpesa::b2c()->send($data);
 
+        $response = Mpesa::b2c()->send($data);
+        
         return response()->json([
             'success' => true,
             'data'    => $response,

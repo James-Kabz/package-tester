@@ -5,12 +5,13 @@ namespace JamesKabz\MpesaPkg\Facades;
 
 
 use Illuminate\Support\Facades\Facade;
+use JamesKabz\MpesaPkg\Services\MpesaService;
 
 
 class Mpesa extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return \JamesKabz\MpesaPkg\MpesaService::class;
+        return MpesaService::class;
     }
 }

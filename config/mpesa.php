@@ -13,6 +13,7 @@ return [
             'command_id' => env('MPESA_B2C_COMMAND_ID', 'BusinessPayment'),
             'timeout_url' => env('MPESA_B2C_TIMEOUT_URL'),
             'result_url'  => env('MPESA_B2C_RESULT_URL'),
+            'passkey'     => env('MPESA_B2C_PASSKEY'),
         ],
     ],
 ];

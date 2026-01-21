@@ -6,8 +6,8 @@ namespace JamesKabz\MpesaPkg\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use JamesKabz\MpesaPkg\Clients\MpesaHttpClient;
-use JamesKabz\MpesaPkg\MpesaService;
 use JamesKabz\MpesaPkg\Services\B2CService;
+use JamesKabz\MpesaPkg\Services\MpesaService;
 
 
 class MpesaServiceProvider extends ServiceProvider
@@ -25,7 +25,7 @@ class MpesaServiceProvider extends ServiceProvider
             fn($app) =>
             new MpesaService($app->make(B2CService::class))
         );
-        
+
         $this->app->singleton(
             B2CService::class,
             fn($app) =>

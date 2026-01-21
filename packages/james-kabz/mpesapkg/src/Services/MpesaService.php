@@ -1,11 +1,12 @@
 <?php
 
 
-namespace JamesKabz\MpesaPkg;
+namespace JamesKabz\MpesaPkg\Services;
 
 
 use Illuminate\Support\Facades\Http;
 use JamesKabz\MpesaPkg\Services\B2CService;
+use RuntimeException;
 
 
 class MpesaService
@@ -22,8 +23,25 @@ class MpesaService
         $this->consumerKey = config('mpesa.consumer_key');
         $this->consumerSecret = config('mpesa.consumer_secret');
         $this->baseUrl = config('mpesa.base_url');
-        $this->shortCode = config('mpesa.short_code');
-        $this->passkey = config('mpesa.passkey');
+
+        $this->shortCode = $this->require('credentials.b2c.short_code');
+        $this->initiatorName = $this->require('credentials.b2c.initiator_name');
+        $this->securityCredential = $this->require('credentials.b2c.security_credential');
+        $this->commandId = config('mpesa.credentials.b2c.command_id', 'BusinessPayment');
+        $this->timeoutUrl = $this->require('credentials.b2c.timeout_url');
+        $this->resultUrl = $this->require('credentials.b2c.result_url');
+        $this->passkey = $this->require('credentials.b2c.passkey');
+    }
+
+    protected function require(string $key): string
+    {
+        $value = config("mpesa.$key");
+
+        if (!$value) {
+            throw new RuntimeException("Mpesa config [$key] is missing.");
+        }
+
+        return (string) $value;
     }
 
     public function b2c(): B2CService
